@@ -19,3 +19,5 @@
 body {
   color: rgb(var(--foreground-rgb));
 }
+
+@import "./_parallax.css";

@@ -1,0 +1,15 @@
+#parallex1 {
+    background: linear-gradient(347deg, rgba(11, 29, 38, 0) 0%, #0b1d26 100%),
+        url("../public/parallax/eae63c1dba994d043f4de7eaf83ad2f4.png");
+    background-size: cover;
+}
+
+#parallex2 {
+    background-image: url("../public/parallax/275a251d0966ae77b7e58d007b190a88.png");
+}
+
+#parallex3 {
+    background: linear-gradient(180deg, rgba(11, 29, 38, 0) 0%, #0b1d26 62.28%),
+        url("../public/parallax/79047419a4bc27738c3cc555a99dcd2c.png");
+}
+
