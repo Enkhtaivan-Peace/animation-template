@@ -1,5 +1,5 @@
 'use client'
-import React, { useState, useRef } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import tw from 'tailwind-styled-components'
 
 function IndicatorMenu() {
@@ -18,11 +18,24 @@ function IndicatorMenu() {
         setIndicatorPosition(singleLinkLeft);
         setIndicatorWidth(singleLinkWidth);
     }
-    console.log(indicatorPosition, indicatorWidth)
+  
+
+    useEffect(() => {
+        const menuUl = document.getElementById('menu-ul')
+        const firstMenu = menuUl.children[0]
+        if(firstMenu) {
+            const navLeft = navElement.current.getBoundingClientRect().left
+            const firstMenuWidth = firstMenu.getBoundingClientRect().width
+            const firstMenuLeft = firstMenu.getBoundingClientRect().left
+            const singleLinkLeft = firstMenuLeft - navLeft
+            setIndicatorPosition(singleLinkLeft)
+            setIndicatorWidth(firstMenuWidth)
+        }
+    },[])
   return (
     <Container>
         <Navigation ref={navElement}>
-            <Ul>
+            <Ul id='menu-ul'>
                 <Link onClick={handleClick}>Home</Link>
                 <Link onClick={handleClick}>About</Link>
                 <Link onClick={handleClick}>Contact</Link>
@@ -54,6 +67,7 @@ const Navigation = tw.nav`
 `
 
 const Ul = tw.ul`
+    relative
     list-none
     p-0
     text-center
@@ -75,7 +89,6 @@ const Indicator = tw.div`
     bottom-0
     h-[3px]
     bg-red-300
-    transition
 `;
 
 export default IndicatorMenu
