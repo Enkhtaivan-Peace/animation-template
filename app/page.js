@@ -6,7 +6,7 @@ export default function Home() {
 
   return (
     <main className="container">
-        welcome to front-end animation codebase
+        welcome to framer-motion animation codebase
     </main>
   );
 }
